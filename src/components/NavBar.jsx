@@ -3,7 +3,7 @@ import { useAuth } from '../context/AuthContext.jsx'
 import { useCartStore, selectItemCount } from '../store/cartStore.js'
 
 // NavLink adds the "active" class to the link of the current page
-function NavBar() {
+function NavBar({ theme, onToggleTheme }) {
   const { user, logOut } = useAuth()
   // a primitive: the NavBar re-renders only when the count changes
   const count = useCartStore(selectItemCount)
@@ -15,6 +15,9 @@ function NavBar() {
       <NavLink to="/products">Products</NavLink>
       <NavLink to="/cart">Cart ({count})</NavLink>
       <span className="spacer" />
+      <button className="theme-toggle" onClick={onToggleTheme}>
+        {theme === 'light' ? '🌙 Dark' : '☀️ Light'}
+      </button>
       {user ? (
         <>
           <span className="username">{user.username}</span>
